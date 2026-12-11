@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+/* Tokens del diseño de Stitch */
+@theme {
+  --font-display: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand: #e11d48;
+  --color-brand-dark: #be123c;
+  --color-orange: #f97316;
+  --color-amber: #f59e0b;
+  --color-fuchsia: #c026d3;
+  --color-ink: #121214;
+  --color-charcoal: #1f2024;
+  --color-surface: #fcfbf9;
+  --color-muted: #71717a;
+  --color-line: #e4e4e7;
+  --color-whatsapp: #15803d;
+
+  --shadow-brand: 0 10px 15px -3px rgb(225 29 72 / 0.35);
+  --shadow-card: 0 10px 15px -3px rgb(0 0 0 / 0.08);
+  --shadow-frame: 0 25px 50px -12px rgb(0 0 0 / 0.35);
+}
+
+@layer base {
+  html {
+    min-width: 320px;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    min-width: 320px;
+    @apply bg-surface font-sans text-ink antialiased;
+  }
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid var(--color-orange);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(18 18 20 / 0.07);
+}
+
+@utility bg-stripes-dark {
+  background-image: repeating-linear-gradient(-45deg, rgb(255 255 255 / 0.025) 0 2px, transparent 2px 18px);
+}
+
+@utility bg-stripes-light {
+  background-image: repeating-linear-gradient(45deg, #f4f4f5 0 12px, #ffffff 12px 24px);
+}
