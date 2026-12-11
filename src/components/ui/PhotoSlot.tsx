@@ -22,11 +22,11 @@ export function PhotoSlot({
   ratio = 'aspect-[3/2]',
   tint = 'bg-white',
   className = '',
-  imgWidth = 'w-2/3',
+  imgWidth = 'w-2/3 h-auto',
 }: Props) {
   return (
     <figure className={`relative m-0 flex items-center justify-center overflow-hidden ${ratio} ${tint} ${className}`}>
-      <img src={src} alt={alt} className={`${imgWidth} h-auto`} loading="lazy" decoding="async" />
+      <img src={src} alt={alt} className={imgWidth} loading="lazy" decoding="async" />
       <figcaption className="absolute bottom-0 left-0 bg-ink px-3 py-2 font-display text-[11px] font-extrabold tracking-[0.12em] text-white uppercase">
         {label}
       </figcaption>

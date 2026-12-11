@@ -17,8 +17,9 @@ describe('rutas', () => {
     expect(screen.getByRole('link', { name: /WhatsApp/ })).toHaveAttribute('href', 'https://wa.me/593984514064')
   })
 
-  it('alquiler marca su enlace como página actual y el pie lleva el contacto', () => {
+  it('alquiler (carga diferida) muestra el formulario, marca su enlace y el pie lleva el contacto', async () => {
     renderAt('/alquiler')
+    expect(await screen.findByRole('button', { name: 'Enviar solicitud' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Alquiler de sala' })).toHaveAttribute('aria-current', 'page')
     expect(document.getElementById('contacto')?.tagName).toBe('FOOTER')
   })

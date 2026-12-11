@@ -28,7 +28,7 @@ export function Cartelera() {
             <li key={e.titulo}>
               <article className="flex h-full flex-col border border-line bg-white shadow-card">
                 <div className="relative">
-                  <PhotoSlot label={e.tipo} alt="Imagen provisional del evento" ratio="aspect-[16/10]" tint={e.tint} imgWidth="w-[62%]" />
+                  <PhotoSlot label={e.tipo} alt="Imagen provisional del evento" ratio="aspect-[16/10]" tint={e.tint} imgWidth="w-[62%] h-auto" />
                   <span className="absolute top-0 left-0 bg-ink px-3 py-2 font-display text-[11px] font-extrabold tracking-[0.12em] text-white uppercase">{e.fecha}</span>
                 </div>
                 <div className="flex grow flex-col gap-2.5 p-5.5">
