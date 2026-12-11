@@ -6,7 +6,7 @@ export function Nosotros() {
     <section id="nosotros" aria-labelledby="nosotros-titulo" className="mx-auto grid max-w-7xl items-center gap-16 px-6 py-22 md:grid-cols-2">
       <div className="relative w-full max-w-[460px] justify-self-center p-4">
         <div aria-hidden="true" className="absolute inset-[0_24px_24px_0] -rotate-3 bg-[repeating-linear-gradient(45deg,var(--color-orange)_0_2px,transparent_2px_14px)]" />
-        <PhotoSlot label="Quiénes somos · 4:5" alt="Imagen provisional de Quiénes somos" ratio="aspect-[4/5]" imgWidth="w-4/5" className="rotate-2 border-[6px] border-white shadow-frame" />
+        <PhotoSlot label="Quiénes somos · 4:5" alt="Imagen provisional de Quiénes somos" ratio="aspect-[4/5]" imgWidth="w-4/5 h-auto" className="rotate-2 border-[6px] border-white shadow-frame" />
       </div>
       <div className="flex flex-col gap-4.5">
         <Eyebrow>Nosotros</Eyebrow>

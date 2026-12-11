@@ -8,16 +8,19 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "test": "vitest run",
+    "test": "vitest run && npm test -w @equinoccio/api",
     "test:watch": "vitest",
-    "typecheck": "tsc -b"
+    "typecheck": "tsc -b && npm run typecheck -w @equinoccio/api",
+    "test:web": "vitest run",
+    "dev:api": "npm run dev -w @equinoccio/api"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.1",
     "@fontsource/montserrat": "^5.3.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router": "^8.5.4"
+    "react-router": "^8.5.4",
+    "@equinoccio/shared": "*"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
@@ -34,5 +37,9 @@
     "typescript": "~7.0.2",
     "vite": "^8.4.0",
     "vitest": "^5.1.2"
-  }
+  },
+  "workspaces": [
+    "shared",
+    "api"
+  ]
 }
