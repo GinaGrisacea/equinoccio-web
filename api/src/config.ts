@@ -14,7 +14,8 @@ export type Config = {
 export function leerConfig(env: NodeJS.ProcessEnv = process.env): Config {
   return {
     produccion: env.NODE_ENV === 'production',
-    sitioUrl: (env.SITIO_URL ?? 'http://localhost:5173').replace(/\/$/, ''),
+    // En Render, RENDER_EXTERNAL_URL trae la dirección pública del servicio
+    sitioUrl: (env.SITIO_URL || env.RENDER_EXTERNAL_URL || 'http://localhost:5173').replace(/\/$/, ''),
     correoAvisos: env.CORREO_AVISOS ?? 'equinoccioartesvivas@gmail.com',
     aforo: Number(env.AFORO_MAXIMO ?? AFORO_MAXIMO),
     zonaHoraria: env.ZONA_HORARIA ?? 'America/Guayaquil',
