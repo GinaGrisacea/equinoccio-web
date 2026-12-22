@@ -78,6 +78,23 @@ Los textos están en Lorem Ipsum y las fotos usan una imagen de muestra con su e
 Mientras no haya dominio, deja `CORREO_PROVEEDOR=registro`: los correos se escriben en el log de `api` y no se envían.
 Con dominio, verifica el dominio en Resend (SPF y DKIM) y cambia a `CORREO_PROVEEDOR=resend`.
 
+## Demo gratuita (Render + Neon)
+
+Para presentar el proyecto sin pagar servidor. La web y la API van en **un solo servicio** de Render, y la API sirve también la web compilada (`WEB_DIR`). La base PostgreSQL está en **Neon**.
+
+1. **Neon** ([neon.com](https://neon.com)): crea una cuenta y un proyecto `equinoccio`, en la región AWS US East (N. Virginia). En **Connect**, copia la *connection string*: empieza con `postgresql://` y termina con `?sslmode=require`.
+2. **Render** ([render.com](https://render.com)): entra con GitHub, ve a **New → Blueprint** y elige este repositorio. Render lee `render.yaml`.
+3. Completa las variables que pide:
+   - `DATABASE_URL`: la cadena de Neon.
+   - `INICIAL_DUENA_NOMBRE`, `INICIAL_DUENA_CORREO` e `INICIAL_DUENA_CONTRASENA`: la primera cuenta del panel.
+4. Despliega. Las tablas se crean solas al arrancar. La dirección queda como `https://equinoccio-XXXX.onrender.com` (`/admin` para el panel).
+5. Después del primer arranque, borra `INICIAL_DUENA_CONTRASENA` en Render.
+
+Limitaciones del plan gratis:
+- El servicio se duerme tras 15 minutos sin visitas y tarda cerca de un minuto en despertar. Abre la página un rato antes de presentar.
+- Los correos no se envían (`CORREO_PROVEEDOR=registro`). Se ven en los *Logs* de Render.
+- Úsala solo con datos de prueba.
+
 ## Módulos
 
 1. Base visual, navegación y portada con carrusel de actividades ✓

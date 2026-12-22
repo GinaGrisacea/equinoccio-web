@@ -41,5 +41,8 @@
   "workspaces": [
     "shared",
     "api"
-  ]
+  ],
+  "engines": {
+    "node": ">=22.18"
+  }
 }

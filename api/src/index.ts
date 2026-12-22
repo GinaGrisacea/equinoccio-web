@@ -1,4 +1,6 @@
 import { serve } from '@hono/node-server'
+import { Hono } from 'hono'
+import { resolve } from 'node:path'
 import { eq } from 'drizzle-orm'
 import { crearApp } from './app.ts'
 import { leerConfig } from './config.ts'
@@ -9,6 +11,7 @@ import { crearCorreo } from './servicios/correo.ts'
 import { Limitador } from './servicios/limite.ts'
 import { sembrarPlantillas } from './servicios/plantillas.ts'
 import { purgar } from './servicios/retencion.ts'
+import { montarWeb } from './web-estatica.ts'
 
 const url = process.env.DATABASE_URL
 if (!url) throw new Error('Falta DATABASE_URL')
@@ -47,8 +50,16 @@ const purgarAhora = () =>
 await purgarAhora()
 const diario = setInterval(purgarAhora, 24 * 3_600_000)
 
+// En Render (un solo servicio) la API también sirve la web: WEB_DIR=../dist
+const raiz = new Hono()
+raiz.route('/', app)
+if (process.env.WEB_DIR) {
+  montarWeb(raiz, resolve(process.env.WEB_DIR))
+  console.info(`Sirviendo la web desde ${resolve(process.env.WEB_DIR)}`)
+}
+
 const port = Number(process.env.PORT ?? 3000)
-const server = serve({ fetch: app.fetch, port }, () => console.info(`API de Equinoccio en el puerto ${port}`))
+const server = serve({ fetch: raiz.fetch, port }, () => console.info(`API de Equinoccio en el puerto ${port}`))
 
 for (const senal of ['SIGINT', 'SIGTERM'] as const) {
   process.on(senal, () => {
